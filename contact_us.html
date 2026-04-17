@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style3.css">
+</head>
+<body>
+    <div class="popBox">
+        <img class="pop" src="Screenshot_1.png" alt="">
+    </div>
+    <div class="GiantBox">
+      <div>
+        <nav class="nav2">
+          <a href="index.html"> <img  class="logo" src="Screenshot_17-removebg-preview.png" alt=""></a>
+            <ul>
+                <li><img class="burger-bar" src="bar-removebg-preview.png" alt=""  id="menuToggle" ></li>
+            </ul>
+        </nav>
+        <div class="overlay"></div>
+        <div class="navbar">
+            <ul>
+              <li><a href="./index.html">Home</a></li>
+              <li><a href="./Service.html">Service</a></li>
+              <li><a href="./contact_us.html">Contact</a></li>
+              <li><a href="./Order.html">Reserve</a></li>
+            </ul>
+          </div>
+    </div>
+   <div class="header">
+    <header class="some">
+      <a href="index.html"> <img  class="logo" src="Screenshot_17-removebg-preview.png" alt=""></a>
+      <nav>
+          <ul>
+              <li><a href="index.html" class="myText">Home</a></li>
+              <li><a href="Parts.html" class="myText">Parts</a></li>
+              <li><a href="Service.html" class="myText">Services</a></li>
+              <li><a href="contact_us.html" class="myText">Contact</a></li>
+              <li style="border-right: none;"><a href="Order.html" class="myText">Reserve</a></li>
+          </ul>
+      </nav>
+  </header>
+   </div>
+
+   <div class="prime-box">
+   <div class="paragraph">
+    <div class="Location">
+        <h1>
+            Let's Discuss 
+            Your Next Reservation
+        </h1>
+        <p class="p">Fill out form,or call us to report any problem or reserve your service</p>
+        <h4 class="area">Service Areas:</h4>
+        <p class="ps1">Tbilisi Kvemo Ponichala</p>
+        <h3>595900934</h3>
+    </div>
+   </div>
+  <div class="box-container">
+    <div class="box">
+    <div class="headtitle">
+    <h2>Contact Us</h2>
+    <input type="text" placeholder="your name">
+    <input type="text" placeholder="your phone">
+</div>
+<div class="subBox">
+    <input type="text" placeholder="your gmail">
+    <textarea name="" cols="30" rows="10" placeholder="type your text here"></textarea>
+    <button>Submit</button>
+</div>
+</div>
+</div>
+</div>
+
+   <div class="Map"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2981.796942179578!2d44.9079785760724!3d41.63852037126904!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40440d51b12dbdbd%3A0x47e2bd170fcd06b9!2sTesla%20Service%20Tbilisi!5e0!3m2!1ska!2sge!4v1756712610033!5m2!1ska!2sge" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+   <div class="patent">  <h3>© 2021 Tesla Service Tbilisi</h3> </div>
+
+</div>
+</body>
+<script>
+const box = document.querySelector('.paragraph');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      box.classList.add('show');
+      observer.unobserve(box);
+    }
+  });
+});
+
+observer.observe(box);
+
+const current = document.querySelector('.box-container');
+
+const observer_second = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      current.classList.add('showin');
+      observer_second.unobserve(current);
+    }
+  });
+});
+
+observer_second.observe(current);
+
+
+
+
+
+    const slideshow = document.querySelector(".header");
+    const images = [
+      "Tesla-Fleet-Group-Cars-S3XY.jpg",
+      "825860.jpg",
+      "1343627.png",
+      "949334.jpg",
+      "c6ff5ac8f057fd3abdcbeb332a7d4675.jpg",
+      "thumb-1920-1154170.jpg",
+      "cybertruck-feature.avif",
+      "2025-Tesla-Model-Y-004-1080.jpg",
+      "2025-Tesla-Model-Y-006-1080.jpg",
+      "51576-tesla-semi-tesla-truck-hd-4k.jpg",
+      "14505660-the-coolest-easter-eggs-in-a-tesla.jpg"
+    ];
+    
+    let index_second = 0;
+    
+    function changeSlide() {
+      const nextIndex = (index_second + 1) % images.length;
+    
+      const img = new Image();
+      img.src = images[nextIndex];
+      img.onload = () => {
+        slideshow.style.setProperty("--next-bg", `url(${images[nextIndex]})`);
+        slideshow.classList.add("fade");
+    
+        setTimeout(() => {
+          slideshow.style.backgroundImage = `url(${images[nextIndex]})`;
+          slideshow.classList.remove("fade");
+          index_second = nextIndex;
+        }, 1000); 
+      };
+    }
+    
+    setInterval(changeSlide, 3000); 
+
+const menuImg = document.getElementById('menuToggle');
+    const navbar = document.querySelector('.navbar');
+    const overlay = document.querySelector('.overlay');
+
+    const openSrc = 'Screenshot_2-removebg-preview.png'; 
+    const closedSrc = 'bar-removebg-preview.png';      
+
+    let isOpen = false;
+
+    menuImg.addEventListener('click', () => {
+      isOpen = !isOpen;
+      navbar.classList.toggle('show', isOpen);
+      menuImg.classList.toggle('rotate', isOpen);
+      menuImg.src = isOpen ? openSrc : closedSrc;
+      overlay.classList.toggle('show', isOpen);
+    });
+
+    window.addEventListener("scroll", () => {
+  const texts = document.querySelectorAll(".myText");
+  const triggerPoint = window.innerHeight * 0.9;
+
+  texts.forEach(text => {
+    text.classList.toggle("scrolled", window.scrollY > triggerPoint);
+  });
+});
+
+
+    let lastScroll = 0;
+
+const navb = document.querySelector(".some")
+
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.pageYOffset;
+
+    if (currentScroll > lastScroll) {
+  
+      navb.style.top = '-105px'; 
+    } else {
+
+      navb.style.top = '0';
+    }
+
+    lastScroll = currentScroll;
+  });
+
+    </script>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="cyberTruck.css">
+</head>
+<body>
+    <div class="popBox">
+        <img class="pop" src="Screenshot_1.png" alt="">
+    </div>
+    <div class="GiantBox">
+      <div>
+        <nav class="nav2">
+          <a href="index.html"> <img  class="logo" src="Screenshot_17-removebg-preview.png" alt=""></a>
+            <ul>
+                <li><img class="burger-bar" src="bar-removebg-preview.png" alt=""  id="menuToggle" ></li>
+            </ul>
+        </nav>
+        <div class="overlay"></div>
+        <div class="navbar">
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="Service.html">Service</a></li>
+              <li><a href="contact_us.html">Contact</a></li>
+              <li><a href="Order.html">Reserve</a></li>
+            </ul>
+          </div>
+    </div>
+    <div class="header">
+        <nav> 
+            
+          <a href="index.html"> <img  class="logo" src="Screenshot_17-removebg-preview.png" alt=""></a>
+          <ul>
+            <li><a href="index.html" class="myText">Home</a></li>
+             <li><a href="Service.html" class="myText">Service</a></li>
+             <li><a href="contact_us.html" class="myText">Contact</a></li>
+          </ul>
+         <a href="Order.html" class="btn" id="myButton">Reserve now</a>
+        </nav>
+    </div>
+
+    <div class="container">
+        <div class="title">
+           <h1>CyberTruck</h1>
+        </div>
+        <div class="main">
+         <div>
+            <img src="tesla_cybertruck_2-HD-removebg-preview.png" alt=""> 
+         </div>
+        </div>
+        <div class="main-car">
+          <img src="side-view-tesla-cyber-truck-600nw-2554319605-removebg-preview.png" alt="">
+        </div>
+    </div>
+
+    <div class="parts">
+         <img src="#" alt="">
+         <h3 id="name"></h3>
+         <h3 id="Cost"></h3>
+         <h3 id="Stock"></h3>
+    </div>
+
+    <footer id="color">
+        <div>
+        <h4>Contact</h4>
+        <a href="#">595900934</a>
+        <a href="#">595900934</a>
+        <a href="#">595900934</a>
+    </div>
+    <div>
+        <h4>Contact</h4>
+        <a href="#">595900934</a>
+        <a href="#">595900934</a>
+        <a href="#">595900934</a>
+    </div>
+    <div>
+        <h4>Socials</h4>
+        <a href="#">Facebook  <i class="fa-brands fa-facebook"></i></a>
+        <a href="#">Instagram <i class="fa-brands fa-instagram"></i></a>
+        <a href="#">WhatsApp <i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+    <div>
+        <h4>Menu</h4>
+        <a href="index.html">Home</a>
+        <a href="Service.html">Service</a>
+        <a href="Order.html">Reserve</a>
+    </div>
+    </footer>
+</div>
+</body>
+<script src="script2.js"></script>
+<script>
+    const slideshow = document.querySelector(".header");
+    const images = [
+      "Tesla-Fleet-Group-Cars-S3XY.jpg",
+      "825860.jpg",
+      "1343627.png",
+      "949334.jpg",
+      "c6ff5ac8f057fd3abdcbeb332a7d4675.jpg",
+      "thumb-1920-1154170.jpg",
+      "cybertruck-feature.avif",
+      "2025-Tesla-Model-Y-004-1080.jpg",
+      "2025-Tesla-Model-Y-006-1080.jpg",
+      "51576-tesla-semi-tesla-truck-hd-4k.jpg",
+      "14505660-the-coolest-easter-eggs-in-a-tesla.jpg"
+    ];
+    
+    let index_second = 0;
+    
+    function changeSlide() {
+      const nextIndex = (index_second + 1) % images.length;
+    
+      const img = new Image();
+      img.src = images[nextIndex];
+      img.onload = () => {
+        slideshow.style.setProperty("--next-bg", `url(${images[nextIndex]})`);
+        slideshow.classList.add("fade");
+    
+        setTimeout(() => {
+          slideshow.style.backgroundImage = `url(${images[nextIndex]})`;
+          slideshow.classList.remove("fade");
+          index_second = nextIndex;
+        }, 1000); 
+      };
+    }
+    
+    setInterval(changeSlide, 3000);
+    
+    
+    
+    window.addEventListener("scroll", function() {
+      let texts = document.querySelectorAll(".myText");
+      let scrollY = window.scrollY;
+    
+      texts.forEach(text => {
+        if (scrollY > 780) {
+          text.style.color = "red";
+        } else {
+          text.style.color = "white";
+        }
+      });
+    
+    
+      texts.forEach(text =>{
+        text.addEventListener("mouseenter", () => {
+          text.style.color = "red";         
+          text.style.transition = "0.5s";
+        });
+        text.addEventListener("mouseleave", () => {
+          text.style.color = "white";        
+        });
+      })
+    
+    });
+    
+    window.addEventListener("scroll", function() {
+      let button = document.querySelector("#myButton");
+      let scrollY = window.scrollY;
+    
+      if (scrollY > 780) {
+        button.style.border = "3px solid red";
+        button.style.transition = "0.5s";
+        button.style.color = "red";
+      } else {
+        button.style.border = "3px solid white";
+        button.style.transition = "0.5s";
+        button.style.color = "white";
+      }
+    });
+    
+    const slides = document.querySelector('.slides');
+    const slideCount = document.querySelectorAll('.slide').length;
+    const dotsContainer = document.querySelector('.dots');
+    let index = 0;
+    let interval;
+    
+    
+    for (let i = 0; i < slideCount; i++) {
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+      dot.addEventListener('click', () => goToSlide(i));
+      dotsContainer.appendChild(dot);
+    }
+    
+    const dots = document.querySelectorAll('.dot');
+    dots[0].classList.add('active');
+    
+    function updateSlide() {
+      slides.style.transform = `translateX(-${index * 100}%)`;
+      dots.forEach(dot => dot.classList.remove('active'));
+      dots[index].classList.add('active');
+    }
+    
+    function nextSlide() {
+      index = (index + 1) % slideCount;
+      updateSlide();
+    }
+    
+    function prevSlide() {
+      index = (index - 1 + slideCount) % slideCount;
+      updateSlide();
+    }
+    
+    function goToSlide(i) {
+      index = i;
+      updateSlide();
+      resetAutoSlide();
+    }
+    
+    function startAutoSlide() {
+      interval = setInterval(nextSlide, 3000); 
+    }
+    
+    function resetAutoSlide() {
+      clearInterval(interval);
+      startAutoSlide();
+    }
+    
+    document.querySelector('.next').addEventListener('click', () => {
+      nextSlide();
+      resetAutoSlide();
+    });
+    
+    document.querySelector('.prev').addEventListener('click', () => {
+      prevSlide();
+      resetAutoSlide();
+    });
+    
+    startAutoSlide();
+
+    const menuImg = document.getElementById('menuToggle');
+    const navbar = document.querySelector('.navbar');
+    const overlay = document.querySelector('.overlay');
+
+    const openSrc = 'Screenshot_2-removebg-preview.png'; 
+    const closedSrc = 'bar-removebg-preview.png';      
+
+    let isOpen = false;
+
+    menuImg.addEventListener('click', () => {
+      isOpen = !isOpen;
+      navbar.classList.toggle('show', isOpen);
+      menuImg.classList.toggle('rotate', isOpen);
+      menuImg.src = isOpen ? openSrc : closedSrc;
+      overlay.classList.toggle('show', isOpen);
+    });
+    </script>
+</html>

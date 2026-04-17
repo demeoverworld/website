@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="Model_Y.css">
+</head>
+<body>
+    <div class="popBox">
+        <img class="pop" src="Screenshot_1.png" alt="">
+    </div>
+    <div class="GiantBox">
+        <div>
+            <nav class="nav2">
+                <a href="index.html"> <img  class="logo" src="Screenshot_17-removebg-preview.png" alt=""></a>
+                <ul>
+                    <li><img class="burger-bar" src="bar-removebg-preview.png" alt=""  id="menuToggle" ></li>
+                </ul>
+            </nav>
+            <div class="overlay"></div>
+            <div class="navbar">
+                <ul>
+                  <li><a href="index.html">Home</a></li>
+                  <li><a href="Service.html">Service</a></li>
+                  <li><a href="contact_us.html">Contact</a></li>
+                  <li><a href="Order.html">Reserve</a></li>
+                </ul>
+              </div>
+        </div>
+    <div class="header">
+        <nav> 
+            
+            <a href="index.html"> <img  class="logo" src="Screenshot_17-removebg-preview.png" alt=""></a>
+          <ul>
+            <li><a href="index.html" class="myText">Home</a></li>
+             <li><a href="Service.html" class="myText">Service</a></li>
+             <li><a href="contact_us.html" class="myText">Contact</a></li>
+          </ul>
+         <a href="Order.html" class="btn" id="myButton">Reserve now</a>
+        </nav>
+    </div>
+
+    <div class="container">
+        <div class="title">
+           <h1>Model Y</h1>
+        </div>
+        <div class="main">
+         <div>
+            <img src="images-removebg-preview (2) (2).png" alt="">
+         </div>
+        </div>
+        <div class="main-car">
+          <img src="download-removebg-preview (2) (1).png" alt="">
+        </div>
+    </div>
+
+    <div class="partBox">
+        <div class="imgBox">
+            <img src="Screenshot_21.png" alt="">
+            <h2>2016-2021</h2>
+        </div>
+    <div id="carPartsList">
+
+        
+    </div>
+</div>
+
+<div class="partBoX">
+    <div class="imgBox">
+        <img src="Screenshot_21.png" alt="">
+        <h2>2021-2026</h2>
+    </div>
+<div id="carParts">
+
+    
+</div>
+
+    <div class="parts">
+         <img src="#" alt="">
+         <h3 id="name"></h3>
+         <h3 id="Cost"></h3>
+         <h3 id="Stock"></h3>
+    </div>
+
+    <footer id="color">
+        <div>
+        <h4>Contact</h4>
+        <a href="#">595900934</a>
+        <a href="#">595900934</a>
+        <a href="#">595900934</a>
+    </div>
+    <div>
+        <h4>Contact</h4>
+        <a href="#">595900934</a>
+        <a href="#">595900934</a>
+        <a href="#">595900934</a>
+    </div>
+    <div>
+        <h4>Socials</h4>
+        <a href="#">Facebook  <i class="fa-brands fa-facebook"></i></a>
+        <a href="#">Instagram <i class="fa-brands fa-instagram"></i></a>
+        <a href="#">WhatsApp <i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+    <div>
+        <h4>Menu</h4>
+        <a href="index.html">Home</a>
+        <a href="Service.html">Service</a>
+        <a href="Order.html">Reserve</a>
+    </div>
+    </footer>
+</div>
+</body>
+<script src="script2.js"></script>
+<script>
+ const menuImg = document.getElementById('menuToggle');
+    const navbar = document.querySelector('.navbar');
+    const overlay = document.querySelector('.overlay');
+
+    const openSrc = 'Screenshot_2-removebg-preview.png'; 
+    const closedSrc = 'bar-removebg-preview.png';      
+
+    let isOpen = false;
+
+    menuImg.addEventListener('click', () => {
+      isOpen = !isOpen;
+      navbar.classList.toggle('show', isOpen);
+      menuImg.classList.toggle('rotate', isOpen);
+      menuImg.src = isOpen ? openSrc : closedSrc;
+      overlay.classList.toggle('show', isOpen);
+    });
+
+
+    
+    const box1 = document.querySelector('.partBox');
+const box2 = document.getElementById('carPartsList');
+const box4 = document.querySelector('.partBoX');
+const box3 = document.getElementById('carParts');
+
+const openHeight = getComputedStyle(document.documentElement)
+  .getPropertyValue("--box-open-height");
+
+box4.addEventListener("click", () => {
+  box3.style.height = box3.style.height === "0px" ? openHeight : "0px";
+});
+
+box1.addEventListener("click", () => {
+  box2.style.height = box2.style.height === "0px" ? openHeight : "0px";
+});
+</script>
+</html>

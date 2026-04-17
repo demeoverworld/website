@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="style4.css">
+</head>
+<body>
+    <div class="popBox">
+        <img class="pop" src="Screenshot_1.png" alt="">
+    </div>
+    <div class="GiantBox">
+        <div>
+            <nav class="nav2">
+                <a href="index.html"> <img  class="logo" src="Screenshot_17-removebg-preview.png" alt=""></a>
+                <ul>
+                    <li><img class="burger-bar" src="bar-removebg-preview.png" alt=""  id="menuToggle" ></li>
+                </ul>
+            </nav>
+            <div class="overlay"></div>
+            <div class="navbar">
+                <ul>
+                  <li><a href="index.html">Home</a></li>
+                  <li><a href="Service.html">Service</a></li>
+                  <li><a href="contact_us.html">Contact</a></li>
+                  <li><a href="Order.html">Reserve</a></li>
+                </ul>
+              </div>
+        </div>
+    <div class="header">
+        <header class="some">
+            <a href="index.html"> <img  class="logo" src="Screenshot_17-removebg-preview.png" alt=""></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="myText">Home</a></li>
+                    <li><a href="Parts.html" class="myText">Parts</a></li>
+                    <li><a href="Service.html" class="myText">Services</a></li>
+                    <li><a href="contact_us.html" class="myText">Contact</a></li>
+                    <li style="border-right: none;"><a href="Order.html" class="myText">Reserve</a></li>
+                </ul>
+            </nav>
+        </header>
+    </div>
+
+     <div class="ContainerForCenter">
+    <div class="center">
+     <a href="Model_X.html"><div><h2>Model X</h2></div></a>
+     <a href="Model_3.html"><div style="background-image: url(https://w0.peakpx.com/wallpaper/340/564/HD-wallpaper-2017-tesla-model-3-tesla-model-3-tesla-cars-2017-cars-thumbnail.jpg);"><h2>Model 3</h2></div></a>
+     <a href="Model_S.html"><div style="background-image: url(https://www.motortrend.com/files/6793fa7df3811f0008acd379/1-2025-tesla-model-s-front-view.jpg?w=768&width=768&q=75&format=webp);"><h2>Model S</h2></div></a>
+     <a href="Model_Y.html"><div style="background-image: url(https://www.wsupercars.com/thumbnails-wide/Tesla/2025-Tesla-Model-Y-005.jpg); background-position: center;"><h2>Model Y</h2></div></a>
+     <a href="cyberTruck.html"><div style="background-image: url(https://e1.pxfuel.com/desktop-wallpaper/304/4/desktop-wallpaper-13-tesla-cybertruck-features-you-probably-missed-while-being-distracted-by-its-wild-looks-2021-tesla-truck.jpg);     background-position: center;"><h2>CyberTruck</h2></div></a>
+     <a href="roadster.html"><div style="background-image: url(https://i.pinimg.com/736x/d2/e0/1d/d2e01d3b87402ed28328ff90b4435c52.jpg);"><h2>Roadster</h2></div></a></a>
+    </div>
+</div>
+
+    <footer id="color">
+        <div>
+        <h4>Contact</h4>
+        <a href="#">595900934</a>
+        <a href="#">595900934</a>
+        <a href="#">595900934</a>
+    </div>
+    <div>
+        <h4>Contact</h4>
+        <a href="#">595900934</a>
+        <a href="#">595900934</a>
+        <a href="#">595900934</a>
+    </div>
+    <div>
+        <h4>Socials</h4>
+        <a href="#">Facebook  <i class="fa-brands fa-facebook"></i></a>
+        <a href="#">Instagram <i class="fa-brands fa-instagram"></i></a>
+        <a href="#">WhatsApp <i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+    <div>
+        <h4>Menu</h4>
+        <a href="index.html">Home</a>
+        <a href="Service.html">Service</a>
+        <a href="Order.html">Reserve</a>
+    </div>
+    </footer>
+</div>
+</body>
+<script src="script2.js"></script>
+
+<script>
+    const menuImg = document.getElementById('menuToggle');
+    const navbar = document.querySelector('.navbar');
+    const overlay = document.querySelector('.overlay');
+
+    const openSrc = 'Screenshot_2-removebg-preview.png'; 
+    const closedSrc = 'bar-removebg-preview.png';      
+
+    let isOpen = false;
+
+    menuImg.addEventListener('click', () => {
+      isOpen = !isOpen;
+      navbar.classList.toggle('show', isOpen);
+      menuImg.classList.toggle('rotate', isOpen);
+      menuImg.src = isOpen ? openSrc : closedSrc;
+      overlay.classList.toggle('show', isOpen);
+    });
+
+    window.addEventListener("scroll", () => {
+  const texts = document.querySelectorAll(".myText");
+  const triggerPoint = window.innerHeight * 0.9;
+
+  texts.forEach(text => {
+    text.classList.toggle("scrolled", window.scrollY > triggerPoint);
+  });
+});
+
+let lastScroll = 0;
+
+const navb = document.querySelector(".some")
+
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.pageYOffset;
+
+    if (currentScroll > lastScroll) {
+  
+      navb.style.top = '-105px'; 
+    } else {
+
+      navb.style.top = '0';
+    }
+
+    lastScroll = currentScroll;
+  });
+
+
+
+</script>
+</html>
